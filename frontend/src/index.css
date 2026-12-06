@@ -10,6 +10,8 @@
     --neon2: #7c4dff;         
     --atmenet: linear-gradient(135deg, var(--neon), var(--neon2));
     --cim-betu: 'Outfit', 'Segoe UI', sans-serif;
+    --kartya-hover:#1d1a29;
+    --kerekites:16px;
 }
 
 * {
@@ -28,7 +30,7 @@ body{
   min-height:100vh ;
 }
 a{
-  color: var(--cim-betu);
+  color: var(--neon);
 }
 h1,h2,h3{
   font-family: var(--cim-betu);
@@ -105,4 +107,75 @@ h1,h2,h3{
 }
 main{
   padding: 20px;
+}
+.lista{
+  max-width: 600px;
+}
+.kartya{
+  position:  relative;
+  display: block;
+  background:var(--kartya);
+  border:1px solid var(--vonal);
+  border-radius: var(--kerekites);
+  padding: 14px 16px 14px 20px;
+  margin-bottom: 12px;
+  color:var(--szoveg);
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.3s;
+  animation: beuszik  0.35s ease-out backwards ;
+}
+
+.kartya::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--mufaj-szin),var(--neon);
+}
+
+.kartya:hover{
+  background: var(--kartya-hover);
+  border-color: var(--mufaj-szin), var(--neon);
+  transform:  translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes beuszik{
+  from{ opacity: 0; transform: translateY(8px);}
+  to{ opacity: 1; transform: translateY(0);}
+
+}
+
+.kartya .cim{
+  font-family:  var(--cim-betu);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 2px 0 6px 0;
+}
+
+.kartya .hely::before{
+  content:" 📍"
+}
+.kartya .ido::before{
+  content:" ⏱️"
+}
+.cimke{
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 10px 6px 0 0;
+  color: var(--mufaj-szin),var(--halvany);
+  border: 1px solid var(--mufaj-szin),var(--vonal);
+  background:rgba(255, 255, 255, 0.03);
+}
+
+.ures {
+    color: var(--halvany);
+    padding: 30px 10px;
+    text-align: center;
 }
